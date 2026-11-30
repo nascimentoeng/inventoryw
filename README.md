@@ -50,7 +50,7 @@ venv/bin/python -m pytest tests/ -q
 
 ## Deploy
 
-Ver [DEPLOY.md](DEPLOY.md) — Docker Compose + nginx atrás do Cloudflare (Oracle Linux).
+Ver [DEPLOY.md](DEPLOY.md) — Docker Compose + nginx do host atrás do Cloudflare (Oracle Linux).
 
 ## Notas de deploy (VM)
 

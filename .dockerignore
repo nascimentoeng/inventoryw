@@ -18,5 +18,5 @@ DEPLOY.md
 requirements-dev.txt
 Dockerfile
 docker-compose.yml
-nginx.conf
+nginx-host.conf
 .dockerignore
