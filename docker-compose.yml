@@ -15,10 +15,15 @@ services:
       DATA_DIR: /data
       HOST: 0.0.0.0
       PORT: "8080"
+      # Fala com o LiteLLM via rede interna llm-net (sobrescreve o .env).
+      LITELLM_BASE_URL: http://litellm:4000/v1
     volumes:
       - ./data:/data
     ports:
       - "127.0.0.1:8090:8080"
+    networks:
+      - default
+      - llm-net
     healthcheck:
       # 401 = servidor no ar e login exigido (saudavel)
       test: ["CMD-SHELL", "python -c 'import urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8080/\", timeout=5)' 2>&1 | grep -q 401"]
@@ -26,3 +31,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+
+networks:
+  llm-net:
+    external: true
