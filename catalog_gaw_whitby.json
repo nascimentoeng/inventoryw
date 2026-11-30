@@ -1,0 +1,457 @@
+{
+  "version": "1.5 - FINAL",
+  "source_file": "GAW_Inventory_2026.xlsx",
+  "source_last_sheet": "11-20",
+  "source_note": "31 snapshots de 12-23-25 ate 11-20 + aba Inv analysis. Lista limpa, sem linhas de cabecalho repetidas.",
+  "region": {
+    "id": "gaw_whitby",
+    "name": "GAW Whitby - Gerdau Whitby",
+    "client_code": "101015",
+    "system": "120 system + LT80",
+    "status": "ativa"
+  },
+  "item_number": {
+    "description": "Codigo Vesuvius impresso na etiqueta. Este e o codigo de interesse para validacao. GAW e apenas referencia cruzada, nao usar para validar.",
+    "prefixes": [
+      "9F",
+      "9P",
+      "KA",
+      "KF",
+      "KH",
+      "KK",
+      "KR",
+      "LE",
+      "MT",
+      "UN",
+      "XP"
+    ],
+    "normalization_rules": [
+      "Uppercase sempre",
+      "O vira 0 na parte numerica",
+      "Remover espacos, tracos e pontos",
+      "Se nao bater exato com a lista, tentar fuzzy por 1 caractere contra catalogo"
+    ],
+    "primary_key": "part_number - codigo Vesuvius",
+    "note": "Exemplo: KA57089190 e o codigo Vesuvius. GAW 10146418 e apenas referencia do cliente."
+  },
+  "box_number": {
+    "description": "Box number GAW Whitby. WG/SZ nao apareceram ainda. RJ apareceu de novo, entao RJ nao e so regiao antiga.",
+    "rule_golden": "BOX = BATCH no formato Vesuvius. Handling Unit NAO e box.",
+    "formats": [
+      {
+        "format": "A - Pallet Gerdau Whitby",
+        "pattern": "MY + [R/S] + digitos + letra final A/D/K, ex: MYR4300033A, MYS4450072D, MYS5240086K, MYR6230052A",
+        "prefixes": [
+          "MYR",
+          "MYS"
+        ],
+        "field_on_label": "Codigo grande no meio"
+      },
+      {
+        "format": "B - Vesuvius Batch = Box",
+        "pattern": "10 digitos comecando com 1000..., ex: 1000575323, 1000814781, 1000814782, 1000999153, 1000999154",
+        "prefixes": [
+          "1000"
+        ],
+        "field_on_label": "Batch = Box",
+        "handling_unit_note": "Handling Unit 3000259252 NAO e box"
+      },
+      {
+        "format": "C - Canada",
+        "pattern": "RJ + 7 digitos, ex: RJ5222039",
+        "prefixes": [
+          "RJ"
+        ],
+        "field_on_label": "Codigo abaixo do item, origem VESUVIUS CANADA INC",
+        "example": "MT00620 - RJ5222039 - 24 pc"
+      },
+      {
+        "format": "D - Gasket",
+        "pattern": "Sem box, usa PO#",
+        "field_on_label": "PO# GAW-XP05783 ou 1474857 OL"
+      }
+    ],
+    "prefixes": [
+      "MYR",
+      "MYS",
+      "1000",
+      "RJ"
+    ],
+    "status": "FECHADO - GAW Whitby",
+    "note": "WG e SZ nao aparecem para este cliente. Prefixos validos: MYR, MYS, 1000 (Batch=Box), RJ (Canada).",
+    "not_used_for_this_client": [
+      "WG",
+      "SZ"
+    ]
+  },
+  "quantity": {
+    "description": "Quantidade em EA = each = pc = piece. Tudo igual: 24 EA = 24 pc = 24 pecas.",
+    "unit_default": "EA",
+    "unit_meaning": "EA = each = pc"
+  },
+  "items": [
+    {
+      "part_number": "KA57089160",
+      "gaw_part_number": "10050975",
+      "description": "SYSTEM 120 16.0 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 204,
+      "active": true
+    },
+    {
+      "part_number": "KA57089165",
+      "gaw_part_number": "10146415",
+      "description": "SYSTEM 120 16.5 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 264,
+      "active": true
+    },
+    {
+      "part_number": "KA57089170",
+      "gaw_part_number": "10146416",
+      "description": "SYSTEM 120 17.0 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 156,
+      "active": true
+    },
+    {
+      "part_number": "KA57089175",
+      "gaw_part_number": "10146417",
+      "description": "SYSTEM 120 17.5 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 1128,
+      "active": true
+    },
+    {
+      "part_number": "KA57089180",
+      "gaw_part_number": "10146418",
+      "description": "SYSTEM 120 18.0 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 264,
+      "active": true
+    },
+    {
+      "part_number": "KA57089185",
+      "gaw_part_number": "10146420",
+      "description": "SYSTEM 120 18.5 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 504,
+      "active": true
+    },
+    {
+      "part_number": "KA57089190",
+      "gaw_part_number": "10146418",
+      "description": "SYSTEM 120 19.0 MM CNP",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 180,
+      "active": true,
+      "warning": "GAW duplicado no Excel (10146418 tambem para 18.0mm). Irrelevante para validacao, pois codigo de interesse e o Vesuvius KA57089190, que e unico.",
+      "gaw_note": "GAW apenas referencia, nao usar como chave."
+    },
+    {
+      "part_number": "KA57683",
+      "gaw_part_number": "10146414",
+      "description": "SYSTEM 120 BLANK",
+      "family": "SYSTEM 120 CNP",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 468,
+      "active": true
+    },
+    {
+      "part_number": "KR06881200",
+      "gaw_part_number": null,
+      "description": "SYSTEM 120 UPPER PLATE",
+      "family": "SYSTEM 120",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 336,
+      "active": true,
+      "note": "Box = Batch 1000575323. Qty 108 EA, EA = each.",
+      "example_box_number": "1000575323",
+      "example_quantity": 108,
+      "example_quantity_unit": "EA = each"
+    },
+    {
+      "part_number": "KR00603",
+      "gaw_part_number": "10146413",
+      "description": "SYSTEM 120 UPPER PLATE / 20mm bore TPWN",
+      "family": "SYSTEM 120",
+      "pcs_per_skid": 108,
+      "unit": "EA",
+      "stock_11_20": 0,
+      "active": true,
+      "note": "Peca distinta de KR060603. Ambas existem. Confirmado: KR00603 vista nas fotos e no Excel."
+    },
+    {
+      "part_number": "KA45688",
+      "gaw_part_number": null,
+      "description": "LT80 UPPER PLATE",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 96,
+      "active": true
+    },
+    {
+      "part_number": "KK25530",
+      "gaw_part_number": null,
+      "description": "LT80 LOWER PLATE",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 95,
+      "active": true
+    },
+    {
+      "part_number": "KF40977",
+      "gaw_part_number": null,
+      "description": "LT80 INNER NOZZLE / LT-80 WELL NOZ 50",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 16,
+      "active": true,
+      "aliases": [
+        "INNER NOZZLE",
+        "WELL NOZ",
+        "WELL NOZZLE"
+      ],
+      "note": "WELL NOZ = INNER NOZZLE, mesma peca. Dois boxes diferentes: MYR4300033A (23/07/24) e MYR6230052A (05/06/26).",
+      "example_box_number": "MYR4300033A e MYR6230052A"
+    },
+    {
+      "part_number": "KF44185",
+      "gaw_part_number": null,
+      "description": "LT80 INNER NOZZLE - trial",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 0,
+      "active": true
+    },
+    {
+      "part_number": "KH50496",
+      "gaw_part_number": null,
+      "description": "LT80 WELL BLOCK",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 0,
+      "active": true
+    },
+    {
+      "part_number": "KH32632",
+      "gaw_part_number": null,
+      "description": "LT80 WELL BLOCK",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 0,
+      "active": true,
+      "note": "Aparece apenas na secao Shipment em 11-20."
+    },
+    {
+      "part_number": "LEY31123K0023",
+      "gaw_part_number": null,
+      "description": "SG PARTING CEMENT MORTAR 50LB - 23KG",
+      "family": "MORTAR / PLASTIC",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 12,
+      "active": true
+    },
+    {
+      "part_number": "LES10224X0025",
+      "gaw_part_number": null,
+      "description": "90 RAM PC PLASTIC 55LB - 25 KGS",
+      "family": "MORTAR / PLASTIC",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 13,
+      "active": true
+    },
+    {
+      "part_number": "LEY10235K0025",
+      "gaw_part_number": null,
+      "description": "SUPER 3000 MORTAR",
+      "family": "MORTAR / PLASTIC",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 43,
+      "active": true
+    },
+    {
+      "part_number": "LEB10122P0025",
+      "gaw_part_number": null,
+      "description": "CRITERION 70",
+      "family": "MORTAR / PLASTIC",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 70,
+      "active": true
+    },
+    {
+      "part_number": "XP18596",
+      "gaw_part_number": null,
+      "description": "PLATE GASKETS",
+      "family": "GASKETS",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 180,
+      "active": true
+    },
+    {
+      "part_number": "XP18554",
+      "gaw_part_number": null,
+      "description": "PLATE GASKETS",
+      "family": "GASKETS",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 0,
+      "active": true,
+      "note": "Item novo, aparece a partir de 10-26."
+    },
+    {
+      "part_number": "XP05783",
+      "gaw_part_number": null,
+      "description": "LADLE SHROUD GASKETS",
+      "family": "GASKETS",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": 850,
+      "active": true,
+      "example_box_number": "PO# GAW-XP05783 / PO# 1474857 OL - sem box MY/Batch",
+      "note": "Formato gasket: sem box MY/Batch, usa PO#. PO pode ser GAW-XP05783 ou 1474857 OL."
+    },
+    {
+      "part_number": "UNIFLOW 314",
+      "gaw_part_number": null,
+      "description": "Cover powder",
+      "family": "COVER POWDER",
+      "pcs_per_skid": null,
+      "unit": "PALLET",
+      "stock_11_20": 22,
+      "active": true,
+      "note": "Unidade diferente: PALLET / Pounds. Nao usar EA. Quantity aqui nao e peca."
+    },
+    {
+      "part_number": "KA76196050",
+      "gaw_part_number": null,
+      "description": "LG22 DP D50 3361/3292 - Gerdau Whitby (TH)",
+      "family": "LG22 / SYSTEM",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta foto 2/6 - MYS4450072D - Qty 20 EA - 08/11/24",
+      "note": "Novo, nao estava no inventario GAW_Inventory_2026.xlsx"
+    },
+    {
+      "part_number": "KK32601050",
+      "gaw_part_number": null,
+      "description": "LT80T5 GT D80 3361/3292/3192 - Gerdau Whitby (TH)",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta foto 8 - MYS4450072D - Qty 20 EA - 08/11/24",
+      "note": "Novo, nao estava no inventario. Mesmo box MYS4450072D que KA76196050 - palete compartilhado ou duas etiquetas do mesmo palete"
+    },
+    {
+      "part_number": "KF54283",
+      "gaw_part_number": null,
+      "description": "LT80T5 Inner Nozzle",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta foto 5 - Handling Unit 3000259252 - Batch 1000817288 - Qty 20 EA",
+      "note": "Box = Batch = 1000817288. Handling Unit 3000259252 e outra coisa, nao e box.",
+      "example_box_number": "1000817288",
+      "example_handling_unit": "3000259252"
+    },
+    {
+      "part_number": "9F33301",
+      "gaw_part_number": null,
+      "description": "ACC-CB-IN-SS-SF-SF-3000-",
+      "family": "OUTRO",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta foto 4 - Batch 1000814781 - Qty 1 EA - Vesuvius Refratarios LTDA",
+      "note": "Box = Batch. Dois boxes: 1000814781 e 1000814782, cada um 1 EA. Batch incrementa por caixa.",
+      "example_box_number": "1000814781 e 1000814782",
+      "example_quantity": 1
+    },
+    {
+      "part_number": "KR060603",
+      "gaw_part_number": "10146413",
+      "description": "SYSTEM 120 UPPER PLATE / 20mm bore TPWN - SYS 120 UPPER PLATE",
+      "family": "SYSTEM 120",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta foto batch2 - MYS5240086K - Gerdau Whitby",
+      "note": "Peca distinta de KR00603. Ambas existem. Vista na etiqueta MYS5240086K."
+    },
+    {
+      "part_number": "MT00620",
+      "gaw_part_number": null,
+      "description": "ACCUCONE 460 x 71MM - 6 W / TP",
+      "family": "ACCUCONE",
+      "pcs_per_skid": null,
+      "unit": "pc = EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta batch2 - RJ5222039 - 24 pc - VESUVIUS CANADA INC - 2025-05-27",
+      "note": "NOVO batch2. Prefixo MT, nao estava no inventario. Box RJ5222039, origem Canada."
+    },
+    {
+      "part_number": "9P71902",
+      "gaw_part_number": null,
+      "description": "LT80 MECHANISM ASSEMBLY",
+      "family": "LT80",
+      "pcs_per_skid": null,
+      "unit": "EA",
+      "stock_11_20": null,
+      "active": true,
+      "source": "etiqueta batch2 - Batch 1000999153 e 1000999154 - 1 EA cada",
+      "note": "NOVO batch2. Prefixo 9P. Box = Batch. Dois boxes seguidos: 1000999153 e 1000999154, cada um 1 EA. Prova que Batch = Box e incrementa por caixa."
+    }
+  ],
+  "pending": [],
+  "resolved": [
+    "Codigo de interesse confirmado: Vesuvius, ex: KA57089190",
+    "KR00603 vs KR06881200: pecas distintas, sem relacao",
+    "KF40977: WELL NOZ = INNER NOZZLE, mesma peca",
+    "KR06881200: box = 1000575323, qty 108 EA, EA = each",
+    "9F33301 / KF54283: box = batch, Handling Unit nao e box",
+    "Batch2: MT00620 novo, box RJ5222039, Canada",
+    "Batch2: 9P71902 novo, box = Batch 1000999153/154",
+    "Batch2: KR060603 na etiqueta vs KR00603 no inventario - possivel erro de digitacao",
+    "Batch2: RJ nao e so regiao antiga, aparece em item Canada",
+    "Batch2: pc = EA = each",
+    "KR00603 e KR060603: ambas existem, pecas distintas",
+    "WG e SZ: nao aparecem para este cliente, fora do catalogo GAW Whitby",
+    "Catalogo FECHADO v1.5"
+  ]
+}

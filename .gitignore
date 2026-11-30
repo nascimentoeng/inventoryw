@@ -1,0 +1,29 @@
+# Segredos - NUNCA commitar
+.env
+
+# Ambiente virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Banco de dados local e saidas (dados, nao codigo)
+resultados_gaw.json
+resultados_gaw.csv
+backups/
+data/
+*.bak
+
+# Fotos de etiquetas (podem conter dados do cliente)
+*.jpeg
+*.jpg
+*.png
+!vesuvius_logo.jpg
+
+# OS / editores
+.DS_Store
+.vscode/
+.idea/
